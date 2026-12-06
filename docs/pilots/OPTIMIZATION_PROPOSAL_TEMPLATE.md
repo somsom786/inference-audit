@@ -1,7 +1,7 @@
 # Paid Optimization Engagement Proposal Template
 
 > **Client:** `[Customer Name]`  
-> **Prepared by:** Rayn Hasan, Inference Audit Labs  
+> **Prepared by:** Inference Audit Labs
 > **Basis:** Follows completed Free Initial Staging Assessment (`[Run ID]`, `[Date]`)
 
 ---
@@ -36,4 +36,4 @@ While no speedup is guaranteed before controlled testing, the baseline evidence 
 
 ## 5. Acceptance
 - **Customer Approver:** `_______________________` · **Date:** `YYYY-MM-DD`
-- **Inference Audit Labs:** `Rayn Hasan` · **Date:** `YYYY-MM-DD`
+- **Inference Audit Labs:** `Inference Audit Labs` · **Date:** `YYYY-MM-DD`

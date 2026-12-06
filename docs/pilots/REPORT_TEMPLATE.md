@@ -2,7 +2,7 @@
 
 > **Client:** `[Customer Name]`  
 > **Endpoint & Model:** `[Staging Alias]` · `[Model ID]` · `[Engine Version]` · `[GPU Hardware]`  
-> **Assessment Date:** `[YYYY-MM-DD]` · **Prepared by:** Rayn Hasan, Inference Audit Labs  
+> **Assessment Date:** `[YYYY-MM-DD]` · **Prepared by:** Inference Audit Labs
 > **Evidence Bundle SHA-256:** `[integrity.json digest]`
 
 ---

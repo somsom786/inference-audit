@@ -50,4 +50,4 @@
 If the initial assessment identifies credible, measurable optimization headroom, Inference Audit Labs will submit a fixed-scope **Paid Optimization Proposal** (`OPTIMIZATION_PROPOSAL_TEMPLATE.md`) with pre-registered pass criteria, interleaved A/B validation, and a clear fee structure. There is zero obligation to proceed.
 
 **Approved by (Customer):** `_______________________` · **Date:** `YYYY-MM-DD`  
-**Acknowledged by (Inference Audit Labs):** `Rayn Hasan` · **Date:** `YYYY-MM-DD`
+**Acknowledged by (Inference Audit Labs):** `Inference Audit Labs` · **Date:** `YYYY-MM-DD`

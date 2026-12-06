@@ -1,7 +1,7 @@
 # Staging Test Plan Template
 
 > **Project:** `[Customer Name]` — Staging Inference Assessment  
-> **Date:** `[YYYY-MM-DD]` · **Prepared by:** Rayn Hasan, Inference Audit Labs
+> **Date:** `[YYYY-MM-DD]` · **Prepared by:** Inference Audit Labs
 
 ---
 

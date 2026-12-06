@@ -142,8 +142,8 @@ def check(site, browser, screenshot_dir):
         page.get_by_role("link", name="Discuss a staging pilot", exact=True).click()
         assert page.evaluate("location.hash === '#pilot'")
         assert (
-            page.get_by_role("link", name="Contact on LinkedIn", exact=False).get_attribute("href")
-            == "https://www.linkedin.com/in/rayn-hasan/"
+            page.get_by_role("link", name="Open a project issue", exact=False).get_attribute("href")
+            == "https://github.com/somsom786/inference-audit/issues"
         )
         comparison = page.locator("[data-comparison]")
         for label, values in (
