@@ -1,10 +1,16 @@
 # Inference Audit Labs
 
-**vLLM staging audits (experimental on `main`).** The OpenAI-compatible benchmark can capture approved, same-origin vLLM metrics with phase-aligned queue, KV, preemption, prefix, and latency evidence. [Local setup and configuration](docs/VLLM_LOCAL.md) · [Staging playbook](docs/VLLM_OPTIMIZATION_PLAYBOOK.md) · [Internals guide](docs/VLLM_INTERNALS_GUIDE.md) · [RTX 4070 lab results](docs/case-study/VLLM_PHASE9.md) · [Generated sample audit](https://somsom786.github.io/inference-audit/reports/vllm-qwen3-8b-audit.html)
+Measure how much useful work a local model server completes, not just how quickly it emits tokens.
+
+[Open a measured sample audit](https://somsom786.github.io/inference-audit/reports/qwen3-8b-audit.html) · [Run the CLI](#quick-start) · [Read the evidence](docs/publication/CLAIMS_LEDGER.md)
+
+**A result that changed the answer.** On the tested Qwen3-8B mixed workload, four slots cut p95 time to first token, but only **284–293 of 345** offered requests finished correctly and on time. Two slots completed **315–317**. Two runs per configuration on one RTX 4070; no general claim about the best slot count. [First-token measurements](docs/publication/CLAIMS_LEDGER.md#p4-tail) · [Correct, on-time completions](docs/publication/CLAIMS_LEDGER.md#p4-goodput)
 
 **More inference. Same GPU budget.**
 
 Inference Audit is a local-first CLI and research practice for self-hosted inference. It sends bounded, synthetic traffic to an authorized OpenAI-compatible endpoint, measures speed, correctness and deadline-qualified capacity, and rebuilds a shareable HTML report offline from the saved observations. We then qualify configuration changes against your workload before any claim is made.
+
+**vLLM staging audits (experimental on `main`).** The OpenAI-compatible benchmark can capture approved, same-origin vLLM metrics with phase-aligned queue, KV, preemption, prefix, and latency evidence. [Local setup and configuration](docs/VLLM_LOCAL.md) · [Staging playbook](docs/VLLM_OPTIMIZATION_PLAYBOOK.md) · [Internals guide](docs/VLLM_INTERNALS_GUIDE.md) · [RTX 4070 lab results](docs/case-study/VLLM_PHASE9.md) · [Generated sample audit](https://somsom786.github.io/inference-audit/reports/vllm-qwen3-8b-audit.html)
 
 **Why it matters financially.** Qualified throughput is the only throughput that reduces cost. As an illustrative conditional scenario, a **+30%** qualified throughput gain means **23.1% fewer GPU-hours** for the same demand (up to $138,462 a year on a $50K/month fleet). The scenario is arithmetic, not a measured saving: it holds only if the gain is qualified on your workload. [Economics model](https://somsom786.github.io/inference-audit/economics.html)
 
