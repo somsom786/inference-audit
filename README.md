@@ -1,10 +1,47 @@
 # Inference Audit Labs
 
-Measure how much useful work a local model server completes, not just how quickly it emits tokens.
+A tool for checking whether a local AI model server can keep up with the work you give it. It sends a limited test workload and makes an HTML report showing which requests finished correctly and on time, and which did not.
 
 [Open a measured sample audit](https://somsom786.github.io/inference-audit/reports/qwen3-8b-audit.html) · [Run the CLI](#quick-start) · [Read the evidence](docs/publication/CLAIMS_LEDGER.md)
 
-**A result that changed the answer.** On the tested Qwen3-8B mixed workload, four slots cut p95 time to first token, but only **284–293 of 345** offered requests finished correctly and on time. Two slots completed **315–317**. Two runs per configuration on one RTX 4070; no general claim about the best slot count. [First-token measurements](docs/publication/CLAIMS_LEDGER.md#p4-tail) · [Correct, on-time completions](docs/publication/CLAIMS_LEDGER.md#p4-goodput)
+**Just looking?** Open the sample report in your browser. You do not need a GPU, an account, or an installation to read it.
+
+**A result that changed the answer.** In a local Qwen3-8B test, four parallel request slots made answers start sooner at the 95th percentile, but only **284–293 of 345** offered requests finished correctly and on time. Two slots completed **315–317**. Two runs per configuration on one RTX 4070; no general claim about the best slot count. [First-token measurements](docs/publication/CLAIMS_LEDGER.md#p4-tail) · [Correct, on-time completions](docs/publication/CLAIMS_LEDGER.md#p4-goodput)
+
+## Quick start
+
+**Before you start:** This is the verified Windows setup for the [v0.2.1 preview](https://github.com/somsom786/inference-audit/releases/tag/v0.2.1). Install Git and Python 3.14. You also need a running model server with an OpenAI-compatible endpoint, such as a local llama.cpp server. If you don't have one, start with the sample report above. Inference Audit does not download the model or start the server in this walkthrough.
+
+```powershell
+git clone --branch v0.2.1 https://github.com/somsom786/inference-audit.git
+cd inference-audit
+```
+
+Open [`configs/local.yaml`](configs/local.yaml). Set `target.url` and `target.model` to your server URL and model ID. Check the `limits` and workloads before you run anything. The example uses `http://127.0.0.1:8080`; use your local URL in the `inspect` command too if it differs.
+
+The `inspect` command checks what the endpoint reports. The `benchmark` command sends actual test requests. Only use `--approve-load` on a server you own or have permission to load-test.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\inference-audit.exe inspect --url http://127.0.0.1:8080
+.\.venv\Scripts\inference-audit.exe benchmark --config configs/local.yaml --run first-local --approve-load
+.\.venv\Scripts\inference-audit.exe verify --run first-local
+.\.venv\Scripts\inference-audit.exe report --run first-local
+```
+
+Open `runs/first-local/report/audit.html`. On Linux, the corresponding executables are `.venv/bin/python` and `.venv/bin/inference-audit`. The [staging config](configs/staging.example.yaml) covers a generic approved target. A hosted Windows Python 3.12 run exposed an open-loop timing issue in v0.2.1. Run a bounded smoke test and verify captures before collecting pilot evidence. [Known issues](docs/KNOWN_ISSUES.md)
+
+## Read an audit
+
+- **Speed.** First-token and completion latency, plus output rate from available usage data.
+- **Useful capacity.** Correct on-time transactions per second, with late, rejected and failed work kept in the offered population. Capacity is the highest passing point on the tested workload grid.
+- **Evidence.** Saved observations, offline verification and report regeneration. With optional NVIDIA telemetry, the audit shows board-level memory, utilization, temperature, clocks and power.
+
+The [Qwen load sweep](https://somsom786.github.io/inference-audit/reports/qwen3-8b-audit.html) and [Gemma compatibility audit](https://somsom786.github.io/inference-audit/reports/gemma4-12b-audit.html) are generated from real local captures. Copies in [`public/reports/`](public/reports/README.md) open offline. Read the [technical case study](docs/case-study/INFERENCE_OPTIMIZATION_CASE_STUDY.md) for the methods and the results that failed to transfer.
+
+<details>
+<summary>Research results, technical reports and related work</summary>
 
 **More inference. Same GPU budget.**
 
@@ -52,28 +89,11 @@ Verified against upstream commit `fda968e7fc1996aa23c67139c755fe541c9d4be0`. An 
 ## Technical reports
 
 [Inkling-2-Mini hybrid placement](docs/case-study/INKLING_HYBRID.md) · [Forge MTP](docs/case-study/FORGE_MTP.md) · [Qwen and Gemma technical report](docs/case-study/LABS_TECHNICAL_REPORT.md) · [Full research record](docs/case-study/INFERENCE_OPTIMIZATION_CASE_STUDY.md) · [Claims ledger](docs/publication/CLAIMS_LEDGER.md) · [Security model](docs/SECURITY.md)
-## Quick start
 
-Use Python 3.14 on Windows for the verified pilot setup. From a checkout of the public release, set the model ID and approved workload limits in [`configs/local.yaml`](configs/local.yaml). Benchmark traffic consumes real inference capacity.
+</details>
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .
-.\.venv\Scripts\inference-audit.exe inspect --url http://127.0.0.1:8080
-.\.venv\Scripts\inference-audit.exe benchmark --config configs/local.yaml --run first-local --approve-load
-.\.venv\Scripts\inference-audit.exe verify --run first-local
-.\.venv\Scripts\inference-audit.exe report --run first-local
-```
-
-Open `runs/first-local/report/audit.html`. On Linux, the corresponding executables are `.venv/bin/python` and `.venv/bin/inference-audit`. The [staging config](configs/staging.example.yaml) covers a generic approved target. A hosted Windows Python 3.12 run exposed an open-loop timing issue in v0.2.1. Run a bounded smoke test and verify captures before collecting pilot evidence. [Known issues](docs/KNOWN_ISSUES.md)
-
-## Read an audit
-
-- **Speed.** First-token and completion latency, plus output rate from available usage data.
-- **Useful capacity.** Correct on-time transactions per second, with late, rejected and failed work kept in the offered population. Capacity is the highest passing point on the tested workload grid.
-- **Evidence.** Saved observations, offline verification and report regeneration. With optional NVIDIA telemetry, the audit shows board-level memory, utilization, temperature, clocks and power.
-
-The [Qwen load sweep](https://somsom786.github.io/inference-audit/reports/qwen3-8b-audit.html) and [Gemma compatibility audit](https://somsom786.github.io/inference-audit/reports/gemma4-12b-audit.html) are generated from real local captures. Copies in [`public/reports/`](public/reports/README.md) open offline. Read the [technical case study](docs/case-study/INFERENCE_OPTIMIZATION_CASE_STUDY.md) for the methods and the results that failed to transfer.
+<details>
+<summary>Staging pilots, release differences, security and operating scope</summary>
 
 ## Commercial staging pilots
 
@@ -90,3 +110,5 @@ Discuss an authorized endpoint, a representative workload, and the service targe
 The public preview targets scoped, customer-approved staging audits. It requires explicit load approval and leaves the serving configuration unchanged. Local CUDA acceptance covers pinned llama.cpp on Windows. Native Linux CUDA and customer production infrastructure remain unverified. The separate owned-process experiment mode is outside the public pilot scope. Evidence verification validates saved observations and calculations. It cannot re-grade answers that were withheld.
 
 [Claims ledger](docs/publication/CLAIMS_LEDGER.md) · [Methodology](docs/METHODOLOGY.md) · [Security model](docs/SECURITY.md) · [Pilot runbook](docs/PILOT_RUNBOOK.md) · [Validation](docs/VALIDATION.md) · [Development](docs/DEVELOPMENT.md) · [MIT license](LICENSE) · [Issues](https://github.com/somsom786/inference-audit/issues)
+
+</details>
